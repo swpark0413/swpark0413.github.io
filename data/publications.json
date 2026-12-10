@@ -1,0 +1,177 @@
+[
+ {
+  "id": "ba_1",
+  "title": "Eigenstructure Inference for High-dimensional Covariance with Generalized Shrinkage Inverse-Wishart Prior",
+  "authors": "Seongmin Kim, Kwangmin Lee, Sewon Park, Jaeyong Lee",
+  "venue": "Bayesian Analysis (advance publication)",
+  "year": 2026,
+  "type": "journal",
+  "area": "bayes",
+  "links": {
+   "PDF": "https://projecteuclid.org/journals/bayesian-analysis/advance-publication/Eigenstructure-Inference-for-High-Dimensional-Covariance-with-Generalized-Shrinkage-Inverse/10.1214/26-BA1624.full",
+   "Code": "https://github.com/swpark0413/besiw"
+  },
+  "abstract": "In multivariate statistics, estimating the covariance matrix is essential for understanding the dependence structure among variables. In high-dimensional settings, where the number of covariates increases with the sample size, it is well known that the sample covariance matrix becomes inconsistent. In particular, the largest sample eigenvalue tends to be substantially larger than the corresponding population eigenvalue, while the smallest sample eigenvalue tends to be substantially smaller than its population counterpart. This phenomenon has been widely recognized in the literature and is often described as the overdispersion of sample eigenvalues. The inverse-Wishart prior, a standard choice for Bayesian covariance estimation, also suffers from overdispersion in posterior eigenvalues. To address this issue in high-dimensional settings, the shrinkage inverse-Wishart (SIW) prior has recently been proposed. Despite its conceptual appeal and empirical success, however, the asymptotic justification for the SIW prior remains limited. In this paper, we propose a generalized shrinkage inverse-Wishart (gSIW) prior for high-dimensional covariance modeling. By extending the SIW framework, the gSIW prior accommodates a broader class of prior distributions and enables the derivation of theoretical properties under specific parameter choices. In particular, under the spiked covariance assumption, we establish the asymptotic behavior of the posterior distribution for both eigenvalues and eigenvectors by explicitly evaluating posterior expectations for two parameter settings. This explicit analysis provides insights into the large-sample behavior of the posterior that are difficult to obtain through general posterior asymptotic theory. Finally, simulation studies demonstrate that the proposed prior yields accurate estimation of the eigenstructure, particularly for spiked eigenvalues, while also providing competitive uncertainty quantification across a range of high-dimensional settings. For spiked eigenvectors, its performance is generally comparable to that of competing approaches, including the sample covariance estimator.",
+  "bib": "data/bib/ba_1.bib"
+ },
+ {
+  "id": "icml2026",
+  "title": "Reflective Hamiltonian Monte Carlo: Mixing Analysis and Application to Sampling on Stiefel Manifold",
+  "authors": "Kwangmin Lee, Yeonhee Park, Sewon Park*",
+  "venue": "ICML 2026 (Proceedings of the 43rd International Conference on Machine Learning)",
+  "year": 2026,
+  "type": "conference",
+  "area": "bayes",
+  "links": {
+   "PDF": "https://icml.cc/virtual/2026/poster/66778",
+   "Code": "https://github.com/swpark0413/prhmc"
+  },
+  "abstract": "Sampling from distributions with bounded supports is a fundamental challenge in constrained statistical inference. Reflective Hamiltonian Monte Carlo (ReHMC) provides a useful approach for this setting, but relies on convexity assumptions and lacks non-asymptotic mixing-time bounds. To bridge this gap, we propose a convex-container-plus-thinning framework that extends ReHMC beyond smooth convex supports to a broad class of bounded supports. We establish the first non-asymptotic total-variation mixing-time bounds for ReHMC, achieving a polynomial dimension dependence of $O(d^2)$ for $L$-smooth targets, though with exponential dependence on smoothness parameters. Under an additional $m$-strong convexity assumption, we derive a sharper bound that eliminates this exponential dependence. We further apply this approach to sampling on the Stiefel manifold via a well-conditioned polar reparameterization and demonstrate improved numerical stability and computational efficiency in simulation studies.",
+  "bib": "data/bib/icml2026.bib",
+  "featured": true
+ },
+ {
+  "id": "ieee_bigdata",
+  "title": "TSGM: Regular and Irregular Time-series Generation using Score-based Generative Models",
+  "authors": "Haksoo Lim, Jaehoon Lee, Sewon Park, Minjung Kim, Noseong Park",
+  "venue": "IEEE BigData 2025 (IEEE International Conference on Big Data)",
+  "year": 2025,
+  "type": "conference",
+  "area": "dl",
+  "links": {
+   "PDF": "https://arxiv.org/pdf/2511.21335"
+  },
+  "abstract": "Score-based generative models (SGMs) have demonstrated unparalleled sampling quality and diversity in numerous fields, such as image generation, voice synthesis, and tabular data synthesis, etc. Inspired by those outstanding results, we apply SGMs to synthesize time-series by learning its conditional score function. To this end, we present a conditional score network for time-series synthesis, deriving a denoising score matching loss tailored for our purposes. In particular, our presented denoising score matching loss is the conditional denoising score matching loss for time-series synthesis. In addition, our framework is such flexible that both regular and irregular time-series can be synthesized with minimal changes to our model design. Finally, we obtain exceptional synthesis performance on various timeseries datasets, achieving state-of-the-art sampling diversity and quality",
+  "bib": "data/bib/ieee_bigdata.bib"
+ },
+ {
+  "id": "iclr_workshop",
+  "title": "Possibility for Proactive Anomaly Detection",
+  "authors": "Jinsung Jeon, Jaehyeon Park, Sewon Park, Jeongwhan Choi, Minjung Kim, Noseong Park",
+  "venue": "ICLR 2025 Workshop on I Can't Believe It's Not Better (ICBINB)",
+  "year": 2025,
+  "type": "conference",
+  "area": "dl",
+  "links": {
+   "PDF": "https://openreview.net/pdf?id=w63aCqNRFp"
+  },
+  "abstract": "Time-series anomaly detection, which detects errors and failures in a workflow, is one of the most important topics in real-world applications. The purpose of time-series anomaly detection is to reduce potential damages or losses. However, existing anomaly detection models detect anomalies through the error between the model output and the ground truth (observed) value, which makes them impractical. In this work, we present a \\textit{proactive} approach for time-series anomaly detection based on a time-series forecasting model specialized for anomaly detection and a data-driven anomaly detection model. Our proactive approach establishes an anomaly threshold from training data with a data-driven anomaly detection model, and anomalies are subsequently detected by identifying predicted values that exceed the anomaly threshold. In addition, we extensively evaluated the model using four anomaly detection benchmarks and analyzed both predictable and unpredictable anomalies. We attached the source code as supplementary material.",
+  "bib": "data/bib/iclr_workshop.bib"
+ },
+ {
+  "id": "cikm23",
+  "title": "MadSGM: Multivariate Anomaly Detection with Score-based Generative Models",
+  "authors": "Haksoo Lim†, Sewon Park†, Minjung Kim, Jaehoon Lee, Seonkyu Lim, Noseong Park",
+  "venue": "CIKM 2023 (32nd ACM International Conference on Information and Knowledge Management)",
+  "year": 2023,
+  "type": "conference",
+  "area": "dl",
+  "links": {
+   "PDF": "https://dl.acm.org/doi/abs/10.1145/3583780.3614956"
+  },
+  "abstract": "The time-series anomaly detection is one of the most fundamental tasks for time-series. Unlike the time-series forecasting and classification, the time-series anomaly detection typically requires unsupervised (or self-supervised) training since collecting and labeling anomalous observations are difficult. In addition, most existing methods resort to limited forms of anomaly measurements and therefore, it is not clear whether they are optimal in all circumstances. To this end, we present a multivariate time-series anomaly detector based on score-based generative models, called MadSGM, which considers the broadest ever set of anomaly measurement factors: i) reconstruction-based, ii) density-based, and iii) gradient-based anomaly measurements. We also design a conditional score network and its denoising score matching loss for the time-series anomaly detection. Experiments on five real-world benchmark datasets illustrate that MadSGM achieves the most robust and accurate predictions.",
+  "bib": "data/bib/cikm23.bib",
+  "featured": true
+ },
+ {
+  "id": "sinica_1",
+  "title": "Lévy Adaptive B-Spline Regression via Overcomplete Systems",
+  "authors": "Sewon Park, Hee-Seok Oh, Jaeyong Lee",
+  "venue": "Statistica Sinica, 33(4), 2715–2737",
+  "year": 2023,
+  "type": "journal",
+  "area": "bayes",
+  "links": {
+   "PDF": "https://www3.stat.sinica.edu.tw/sstest/j33n4/J33N418/J33N418.html"
+  },
+  "abstract": "Estimating functions with varying degrees of smoothness is a challenging problem in nonparametric function estimation. In this paper, we propose the Lévy adaptive B-Spline regression (LABS) model, an extension of the Lévy adaptive regression kernels (LARK) models, for estimating functions with varying degrees of smoothness. The LABS model is a LARK model with B-spline basis functions as generating kernels. The B-spline basis functions consist of piecewise k-degree polynomials with k−1 continuous derivatives, and can systematically express functions with varying degrees of smoothness. By changing the order of the B-spline basis, the LABS model systematically adapts to the smoothness of the functions, for example, jump discontinuities, sharp peaks, and so on. The results of simulation studies and real-data examples show that the proposed model captures smooth areas, jumps, and sharp peaks of functions. The proposed model also perform best in almost all examples. Finally, we provide theoretical results that the mean function for the LABS model belongs to certain Besov spaces, based on the order of the B-spline basis, and that the prior of the model has full support on the Besov spaces.",
+  "bib": "data/bib/sinica_1.bib",
+  "featured": true
+ },
+ {
+  "id": "ieee_tsm",
+  "title": "Bayesian Nonparametric Classification for Incomplete Data With a High Missing Rate: an Application to Semiconductor Manufacturing Data",
+  "authors": "Sewon Park, Kyeongwon Lee, Da-Eun Jeong, Heung-Kook Ko, Jaeyong Lee",
+  "venue": "IEEE Transactions on Semiconductor Manufacturing, 36(2), 170–179",
+  "year": 2023,
+  "type": "journal",
+  "area": "bayes",
+  "links": {
+   "PDF": "https://ieeexplore.ieee.org/document/10050554"
+  },
+  "abstract": "During the semiconductor manufacturing process, predicting the yield of the semiconductor is an important problem. Early detection of defective product production in the manufacturing process can save huge production cost. The data generated from the semiconductor manufacturing process have characteristics of non-normal distributions, random missing patterns and high missing rate, which complicate the prediction of the yield. We propose the Dirichlet Process - Naive Bayes model (DPNB) that can simultaneously impute missing values and address classification problems. Since the DPNB is based on the infinite Gaussian mixture model, it can estimate complex data distributions and make predictions for missing datasets with some missing patterns due to nice properties of the Gaussian distribution. The DPNB also performs well for high missing rates since it uses all information of observed components. Experiments on various real datasets including semiconductor manufacturing data show that the DPNB has better performance than state-of-the-art methods in terms of predicting missing values and target variables as percentage of missing values increases.",
+  "bib": "data/bib/ieee_tsm.bib"
+ },
+ {
+  "id": "kdd22",
+  "title": "SOS: Score-based oversampling for tabular data",
+  "authors": "Jayoung Kim, Chaejeong Lee, Yehjin Shin, Sewon Park, Minjung Kim, Noseong Park, Jihoon Cho",
+  "venue": "KDD 2022 (28th ACM SIGKDD Conference on Knowledge Discovery and Data Mining)",
+  "year": 2022,
+  "type": "conference",
+  "area": "dl",
+  "links": {
+   "PDF": "https://dl.acm.org/doi/10.1145/3534678.3539454",
+   "Code": "https://github.com/JayoungKim408/SOS"
+  },
+  "abstract": "Score-based generative models (SGMs) are a recent breakthrough in generating fake images. SGMs are known to surpass other generative models, e.g., generative adversarial networks (GANs) and variational autoencoders (VAEs). Being inspired by their big success, in this work, we fully customize them for generating fake tabular data. In particular, we are interested in oversampling minor classes since imbalanced classes frequently lead to sub-optimal training outcomes. To our knowledge, we are the first presenting a score-based tabular data oversampling method. Firstly, we re-design our own score network since we have to process tabular data. Secondly, we propose two options for our generation method: the former is equivalent to a style transfer for tabular data and the latter uses the standard generative policy of SGMs. Lastly, we define a fine-tuning method, which further enhances the oversampling quality. In our experiments with 6 datasets and 10 baselines, our method outperforms other oversampling methods in all cases.",
+  "bib": "data/bib/kdd22.bib"
+ },
+ {
+  "id": "kjas_1",
+  "title": "Korean speech recognition using deep learning",
+  "authors": "Suji Lee, Sukjin Han, Sewon Park*, Kyeongwon Lee, Jaeyong Lee",
+  "venue": "The Korean Journal of Applied Statistics, 32(2), 213–227 (in Korean)",
+  "year": 2019,
+  "type": "journal",
+  "area": "dl",
+  "links": {
+   "PDF": "https://www.koreascience.kr/article/JAKO201919341608252.page"
+  },
+  "abstract": "In this paper, we propose an end-to-end deep learning model combining Bayesian neural network with Korean speech recognition. In the past, Korean speech recognition was a complicated task due to the excessive parameters of many intermediate steps and needs for Korean expertise knowledge. Fortunately, Korean speech recognition becomes manageable with the aid of recent breakthroughs in \"End-to-end\" model. The end-to-end model decodes mel-frequency cepstral coefficients directly as text without any intermediate processes. Especially, Connectionist Temporal Classification loss and Attention based model are a kind of the end-to-end. In addition, we combine Bayesian neural network to implement the end-to-end model and obtain Monte Carlo estimates. Finally, we carry out our experiments on the \"WorimalSam\" online dictionary dataset. We obtain 4.58% Word Error Rate showing improved results compared to Google and Naver API.",
+  "bib": "data/bib/kjas_1.bib"
+ },
+ {
+  "id": "preprint_1",
+  "title": "Posterior Contraction of Lévy Adaptive B-spline Regression in Besov Spaces",
+  "authors": "Jeunghun Oh, Sewon Park, Jaeyong Lee",
+  "venue": "arXiv preprint",
+  "year": 2026,
+  "type": "preprint",
+  "area": "bayes",
+  "links": {
+   "PDF": "https://arxiv.org/abs/2605.19610"
+  },
+  "abstract": "We investigate the asymptotic properties of the Lévy Adaptive B-spline (LABS) regression model, a Bayesian nonparametric method that incorporates B-spline kernels into the Lévy Adaptive Regression Kernel (LARK) model. LABS applies splines of varying degrees with independently defined knots, yielding a flexible model class capable of adapting to irregular and locally structured features of the true function. Within the nonparametric regression framework with univariate random design and Gaussian errors, we establish that the LABS posterior contracts around the true function in Besov classes at nearly minimax-optimal rates, up to a logarithmic factor, while adapting automatically to unknown smoothness. This study contributes to filling a gap in the literature, where theoretical results on posterior contraction of the LARK model in Besov spaces remain scarce. Simulation experiments on standard test functions in Besov spaces, including Blocks, Bumps, HeaviSine, and Doppler, complement the theoretical results and demonstrate the practical utility of LABS.",
+  "bib": "data/bib/preprint_1.bib"
+ },
+ {
+  "id": "preprint_2",
+  "title": "Bayesian analysis of spiked covariance models: correcting eigenvalue bias and determining the number of spikes",
+  "authors": "Kwangmin Lee, Sewon Park*, Seongmin Kim, Jaeyong Lee",
+  "venue": "arXiv preprint",
+  "year": 2026,
+  "type": "preprint",
+  "area": "bayes",
+  "links": {
+   "PDF": "https://arxiv.org/abs/2412.10753",
+   "Code": "https://github.com/swpark0413/bisec"
+  },
+  "abstract": "We study Bayesian inference in the spiked covariance model, where a small number of spiked eigenvalues dominate the spectrum. Our goal is to infer the spiked eigenvalues, their corresponding eigenvectors, and the number of spikes, providing a Bayesian solution to principal component analysis with uncertainty quantification. We place an inverse-Wishart prior on the covariance matrix to derive posterior distributions for the spiked eigenvalues and eigenvectors. Although posterior sampling is computationally efficient due to conjugacy, a bias may exist in the posterior eigenvalue estimates under high-dimensional settings. To address this, we propose two bias correction strategies: (i) a hyperparameter adjustment method, and (ii) a post-hoc multiplicative correction. For inferring the number of spikes, we develop a BIC-type approximation to the marginal likelihood and prove posterior consistency in the high-dimensional regime $p > n$. Furthermore, we establish concentration inequalities and posterior contraction rates for the leading eigenstructure, demonstrating minimax optimality for the spiked eigenvector in the single-spike case. Simulation studies and a real data application show that our method performs better than existing approaches in providing accurate quantification of uncertainty for both eigenstructure estimation and estimation of the number of spikes.",
+  "bib": "data/bib/preprint_2.bib"
+ },
+ {
+  "id": "preprint_3",
+  "title": "Multivariate Lévy Adaptive B-Spline Regression",
+  "authors": "Sewon Park, Jaeyong Lee, Jeunghun Oh",
+  "venue": "arXiv preprint",
+  "year": 2026,
+  "type": "preprint",
+  "area": "bayes",
+  "links": {
+   "PDF": "https://arxiv.org/abs/2108.11863",
+   "Code": "https://github.com/swpark0413/mlabs"
+  },
+  "abstract": "We propose Multivariate Lévy Adaptive B-Spline Regression (MLABS), a Bayesian nonparametric regression model designed to capture nonlinear effects, interactions, and locally varying features of multivariate functions. MLABS represents the regression function as a random sum of low-order tensor-product B-spline basis functions under a finite Lévy random measure prior. The resulting representation adapts to the complexity and local structure of the regression function while favoring a sparse basis representation. For posterior inference, we develop a reversible-jump Markov chain Monte Carlo (MCMC) algorithm with Bayesian backfitting, collapsed trans-dimensional updates, and residual-guided proposals. These computational strategies are designed to improve posterior exploration across basis configurations of varying dimensions and structures. We also establish approximation bounds for functions with low-order interactions and heterogeneous smoothness. These bounds relate approximation accuracy to the number of basis terms. Simulation studies show that MLABS achieves competitive predictive performance across a wide range of regression settings, including high-dimensional problems. MLABS also demonstrates robust predictive performance across benchmark real datasets. In an environmental-mixture application, it attains predictive accuracy comparable to Bayesian kernel machine regression at substantially lower computational cost."
+ }
+]

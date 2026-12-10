@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sewon Park</title>
+<meta name="claude:search" content="Personal academic homepage of a statistics professor working in Bayesian statistics. A home page with lab recruitment, news and recent papers, plus tabs for bio, research themes, a searchable publication list with abstracts and BibTeX, course syllabi, and current and former students. A deep blue header carries a drawing of prior, likelihood and posterior density curves.">
+<meta name="description" content="Sewon Park, Assistant Professor of Statistics at Sookmyung Women's University. Bayesian statistics, dimension reduction, nonparametric Bayes and missing data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  academic, calm, precise; a scholar's page, not a pitch
+   IDEA   a Bayesian update: prior belief + data -> posterior, drawn as the header picture
+   PICTURE full-width density plot in the blue band: wide prior, dashed likelihood, sharp posterior, data ticks
+   COLOUR royal blue field #1d3fa6 (Sookmyung blue), white paper, coral accent #ff6a4d for the posterior
+   TYPE   Spectral 600 display + Inter text
+   LAYOUT blue band: photo, name and links on top, curves along the band's foot; tab row; one 1040px content column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1220);--ink:light-dark(#14161f,#e9ecf5);--mute:light-dark(#555b6e,#a3aac0);--rule:light-dark(#e1e5ef,#262c40);--blue:#1d3fa6;--band:light-dark(#1d3fa6,#14286b);--soft:light-dark(#eef2fc,#161d33);--acc:#ff6a4d;--link:light-dark(#1d3fa6,#9db4ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html:root[data-sp=light]{color-scheme:light!important;--bg:#ffffff;--ink:#14161f;--mute:#555b6e;--rule:#e1e5ef;--band:#1d3fa6;--soft:#eef2fc;--link:#1d3fa6}
+html:root[data-sp=dark]{color-scheme:dark!important;--bg:#0e1220;--ink:#e9ecf5;--mute:#a3aac0;--rule:#262c40;--band:#14286b;--soft:#161d33;--link:#9db4ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;letter-spacing:-.01em;line-height:1.1;text-wrap:balance;margin:0}
+a{color:var(--link);text-underline-offset:3px}
+img{max-width:100%}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>
+/* Day/night theme: follows the visitor's local time (dark 19:00-07:00); a manual pick lasts for this visit only */
+(function(){var k='sp-theme',m=null;try{m=sessionStorage.getItem(k)}catch(e){}
+var h=new Date().getHours(),t=(m==='light'||m==='dark')?m:((h>=19||h<7)?'dark':'light');
+document.documentElement.setAttribute('data-sp',t)})();
+</script>
+</head>
+<body>
+
+<style>
+.hero{background:var(--band);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:1;padding-top:clamp(28px,4.5vw,56px);display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-items:center}
+.hero h1{font-size:clamp(34px,5.2vw,54px)}
+.hero .ko{font-family:Inter,sans-serif;font-weight:400;font-size:.45em;opacity:.8;margin-left:.4em;white-space:nowrap}
+.hero p{margin:8px 0 0;font-size:17px;max-width:40em;color:#dfe6ff}
+.fig{position:relative;height:clamp(130px,17vw,190px);margin-top:6px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:520px){</style>
+<header class="hero">
+  <button type="button" class="themebtn" id="themebtn" aria-label="Switch between day and night colours"></button>
+  <div class="wrap">
+    <div>
+      <h1>Sewon Park <span class="ko">박세원</span></h1>
+      <p>Assistant Professor, Department of Statistics, Sookmyung Women's University</p>
+    </div>
+  </div>
+  <div class="fig">
+    <svg id="fig" aria-label="Prior, likelihood and posterior density curves"></svg>
+  </div>
+</header>
+
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+.tabs .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;padding:16px 13px 14px;font-weight:500;font-size:15px;color:var(--mute);text-decoration:none;border-bottom:3px solid transparent;min-height:44px}
+.tabs a[aria-current=page]{color:var(--ink);border-bottom-color:var(--acc)}
+.tabs a:hover{color:var(--ink)}
+.tabs a:focus-visible{outline:2px solid var(--link);outline-offset:-4px}
+.themebtn{position:absolute;z-index:3;top:clamp(14px,2.4vw,28px);right:max(5vw,16px);width:42px;height:42px;border:1px solid rgba(255,255,255,.45);border-radius:50%;background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.themebtn:hover,.themebtn:focus-visible{background:rgba(255,255,255,.16);outline:none}
+.themebtn svg{width:18px;height:18px}
+body{transition:background-color .3s,color .3s}
+main{padding-block:clamp(28px,4vw,52px) 64px}
+section[data-tab]{display:none}
+section[data-tab].on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+h2{font-size:clamp(30px,4vw,40px);margin-bottom:12px}
+h3{font-size:22px;margin-bottom:6px}
+.lede{font-size:18px;max-width:42em;color:var(--mute);margin:0 0 28px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:780px){.grid2{grid-template-columns:1fr}}
+.panel{background:var(--soft);border-radius:10px;padding:20px 22px}
+.panel h3{font-size:19px}
+.panel ul{margin:8px 0 0;padding-left:1.1em}
+.panel li{margin:6px 0}
+.sub{color:var(--mute);font-size:15px}
+.more{display:inline-block;margin-top:14px;font-weight:500}
+.empty{border:1px dashed var(--rule);border-radius:10px;padding:18px 20px;color:var(--mute);list-style:none}
+.loading{color:var(--mute);list-style:none}
+</style>
+<nav class="tabs" aria-label="Sections"><div class="wrap" id="tabbar">
+  <a href="#home">Home</a><a href="#bio">Bio</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#teaching">Teaching</a><a href="#students">Students</a>
+</div></nav>
+
+<main class="wrap">
+
+<style>
+.recruit{background:var(--band);color:#fff;border-radius:14px;padding:clamp(22px,3.5vw,36px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start}
+.recruit h2{font-size:clamp(28px,3.6vw,38px);margin:0 0 8px}
+.recruit p{margin:0;color:#dfe6ff}
+.recruit h3{font-size:20px;color:#fff}
+.recruit .col{border-top:2px solid rgba(255,255,255,.35);padding-top:12px}
+.recruit .col p{font-size:15px}
+.now{display:inline-block;vertical-align:middle;margin-left:6px;font-family:Inter,sans-serif;font-size:12px;font-weight:600;background:var(--acc);color:#fff;border-radius:4px;padding:2px 8px}
+.dbtn{margin-top:12px;font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:8px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;cursor:pointer}
+.dbtn:hover,.dbtn:focus-visible{background:rgba(255,255,255,.16);outline:none}
+.intern{word-break:keep-all;margin-top:16px;border:1px solid var(--rule);border-left:4px solid var(--acc);border-radius:12px;padding:clamp(18px,3vw,28px);font-family:Inter,'Noto Sans KR',system-ui,sans-serif}
+.intern .ih{display:flex;justify-content:space-between;align-items:start;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.intern h3{font-size:22px}
+.intern h4{font-size:16px;margin:0 0 6px;font-weight:700}
+.intern p{margin:0 0 12px;max-width:52em}
+.igrid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:10px;max-width:52em}
+.igrid ul{margin:0;padding-left:1.1em}
+.igrid li{margin:3px 0}
+.ifoot{color:var(--mute);margin-top:14px!important}
+.recruit .dl{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;background:var(--acc);color:#fff;border-radius:4px;padding:2px 8px}
+.rbtn{display:inline-flex;align-items:center;min-height:44px;margin-top:16px;padding:10px 18px;border-radius:8px;background:#fff;color:var(--blue);font-weight:600;text-decoration:none}
+.rbtn:hover,.rbtn:focus-visible{background:#e6ecff;outline:none}
+@media(max-width:860px){.recruit{grid-template-columns:1fr 1fr}.recruit .intro{grid-column:1/-1}}
+@media(max-width:560px){.recruit{grid-template-columns:1fr}}
+.demo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(22px,4vw,48px);margin-top:clamp(36px,5vw,56px);align-items:start}
+@media(max-width:860px){.demo{grid-template-columns:1fr}}
+.dtext h2{font-size:clamp(28px,3.4vw,36px)}
+.dtext p{margin:0 0 14px;max-width:40em}
+.deq{background:var(--soft);border-radius:8px;padding:10px 12px;margin:0 0 14px;overflow-x:auto;font-size:15px}
+.deq .katex-display{margin:0}
+.cp{color:#6f86d6}.cl{color:var(--mute)}.cq{color:var(--acc)}
+.dbox{border:1px solid var(--rule);border-radius:14px;padding:16px;background:var(--bg)}
+@media(min-width:861px){.dbox{position:sticky;top:70px}}
+.fig2{position:relative;height:clamp(230px,30vw,300px)}
+.fig2 svg{position:absolute;inset:0;width:100%;height:100%}
+#bfig text{font:13px Inter,system-ui,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.read{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;margin:8px 0 10px;font-variant-numeric:tabular-nums}
+.read b{font-weight:600}
+.wrow{margin:0 0 14px}
+.wl{font-size:13px;color:var(--mute)}
+.wbar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:4px 0 4px;background:var(--soft)}
+.wbar span{display:block;height:100%;transition:width .2s}
+#wp{background:#6f86d6}#wd{background:var(--mute)}
+.wlab{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-variant-numeric:tabular-nums}
+#wpl{color:#6f86d6}#wdl{color:var(--mute)}
+.dctl{display:grid;grid-template-columns:1fr;gap:12px}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:600}
+.ctl output{font-weight:400;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ctl input[type=range]{width:100%;accent-color:var(--blue);margin:6px 0 0;min-height:28px}
+.ends{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.chip{font:inherit;font-size:13px;border:1px solid var(--rule);background:var(--soft);color:var(--ink);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer}
+.chip:hover,.chip:focus-visible{border-color:var(--link);outline:none}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+.newsblk{margin-top:clamp(36px,5vw,56px)}
+.news{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 32px}
+.news li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px 16px;padding:12px 0;border-top:1px solid var(--rule);font-size:15px}
+.news time{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px;white-space:nowrap;min-width:5.6em;padding-top:1px}
+.news b{font-weight:600}
+.news p{margin:2px 0 0;color:var(--mute)}
+@media(max-width:480px){.news li{grid-template-columns:1fr}}
+.news li.pin{background:var(--soft);border-top:0;border-left:3px solid var(--acc);padding:12px 14px;border-radius:0 8px 8px 0}
+.pinlab{font-size:12px;font-weight:600;color:var(--acc);margin-right:6px}
+</style>
+<section data-tab="home" id="s-home">
+  <div class="recruit">
+    <div class="intro">
+      <h2>Join the Bayesian Statistics Lab</h2>
+      <p>We are looking for students who enjoy statistical theory and computation.</p>
+      <a class="rbtn" href="mailto:swpark0413@sookmyung.ac.kr">Get in touch</a>
+    </div>
+    <div class="col">
+      <h3>Master's students</h3>
+      <p>Open to applicants to the Department of Statistics. Thesis topics come from Bayesian statistics, missing data, synthetic data and related applications.</p>
+    </div>
+    <div class="col">
+      <h3>Undergraduate interns <span class="now">Now recruiting</span></h3>
+      <p>Two positions, any department. Start in April or September 2027 and stay for at least two semesters.</p>
+      <button type="button" class="dbtn" id="internBtn" aria-expanded="false" aria-controls="intern">View details</button>
+    </div>
+  </div>
+  <section class="intern" id="intern" hidden aria-label="Internship details">
+    <div class="ih"><h3>인턴 모집 안내</h3><button type="button" class="btn" id="internX">Close</button></div>
+    <p>베이즈 통계학 연구에 관심 있는 학생을 대상으로 인턴을 모집합니다. 선발된 학생들은 함께 연구를 진행할 예정입니다.</p>
+    <div class="igrid">
+      <div><h4>선발 인원</h4><ul><li>2명</li><li>학과 제한 없음</li></ul></div>
+      <div><h4>지원 조건 및 활동 기간</h4><ul><li>베이즈통계 수강 완료자: 2027년 4월부터 활동</li><li>베이즈통계 수강 예정자: 2027년 9월부터 활동</li><li>활동 시작 시점부터 최소 2학기 이상 참여</li></ul></div>
+      <div><h4>인턴 활동 및 혜택</h4><ul><li>연구 주제 선정부터 논문 작성까지 연구 지도</li><li>연구 참여를 통한 논문 실적 및 학회 발표 기회</li><li>인건비 지급 (인턴 활동 기간 동안 매달 지급)</li><li>국내·국외 학회 참가 비용 지원 (국외 학회는 논문 발표 시 지원)</li></ul></div>
+      <div><h4>지원 방법</h4><p>다음 자료를 작성·첨부하여 <a href="mailto:swpark0413@sookmyung.ac.kr">swpark0413@sookmyung.ac.kr</a>로 제출해 주세요.</p><ul><li>이름</li><li>학과</li><li>지원 이유</li><li>수리통계학 1·2 및 회귀분석 성적표</li></ul></div>
+      <div><h4>일정 및 참고사항</h4><ul><li>인턴 합격 공지: 2027년 3월 중순 예정</li><li>2027학년도 2학기에 인턴을 추가로 선발할 수 있음</li></ul></div>
+    </div>
+    <p class="ifoot">연구에 관심 있는 학생들의 많은 지원 바랍니다.</p>
+  </section>
+
+  <div class="demo">
+    <div class="dtext">
+      <h2>What is Bayesian statistics?</h2>
+      <p>Bayesian statistics treats an unknown parameter $\theta$ as uncertain and describes that uncertainty with a probability distribution. We start from a <b class="cp">prior</b> $\pi(\theta)$, what we believe before seeing data, and combine it with the <b class="cl">likelihood</b> $p(y\mid\theta)$ of the data $y$ through Bayes' theorem to get the <b class="cq">posterior</b> $\pi(\theta\mid y)$, what we believe afterwards:</p>
+      <div class="deq">$$\pi(\theta\mid y)=\frac{p(y\mid\theta)\,\pi(\theta)}{p(y)}\;\propto\;p(y\mid\theta)\,\pi(\theta).$$</div>
+      <p>The posterior is the complete answer, and every summary we need comes from it. Its mean or median gives a point estimate. A 95% credible interval is a range that contains $\theta$ with probability 0.95 given the data, a direct statement about the parameter that a confidence interval does not make. The same posterior also predicts new observations $\tilde y$ while averaging over what we still do not know about $\theta$:</p>
+      <div class="deq">$$p(\tilde y\mid y)=\int p(\tilde y\mid\theta)\,\pi(\theta\mid y)\,d\theta.$$</div>
+      <p>Why work this way? Priors let us bring in knowledge from earlier studies, physical constraints, or structure such as sparsity and smoothness. Hierarchical models let related groups borrow strength from one another. Uncertainty carries through coherently from parameters to predictions and decisions. The price is computation: most posteriors have no closed form, so they are explored with Markov chain Monte Carlo or approximated with variational methods.</p>
+      <p>The demo estimates an unknown mean $\theta$ from noisy measurements $y_1,\dots,y_n$. Two things decide how uncertain we remain. With little data the posterior stays wide and close to the prior; as data accumulate it narrows, its credible interval shrinking roughly like $1/\sqrt{n}$, and moves toward what the data say. A strong prior holds the posterior near its own centre until there is enough data to overrule it, while a weak prior lets the data speak almost at once. The bar under the plot shows the balance: the posterior mean is a weighted average of the prior mean and the sample mean, with weights set by their precisions.</p>
+    </div>
+    <div class="dbox">
+      <div class="fig2"><svg id="bfig" aria-label="Prior, likelihood and posterior for an unknown mean"></svg></div>
+      <div class="read" id="read"></div>
+      <div class="wrow"><span class="wl">Posterior mean is a weighted average of</span><div class="wbar"><span id="wp"></span><span id="wd"></span></div><div class="wlab"><span id="wpl"></span><span id="wdl"></span></div></div>
+      <div class="dctl">
+        <div class="ctl"><label for="sn">Sample size <output id="snv"></output></label><input type="range" id="sn" min="0" max="200" step="1" value="5"><div class="ends"><span>no data</span><span>lots of data</span></div></div>
+        <div class="ctl"><label for="ss">Prior strength <output id="ssv"></output></label><input type="range" id="ss" min="0" max="100" step="1" value="70"><div class="ends"><span>weak</span><span>strong</span></div></div>
+        <div class="ctl"><label for="sm">Prior mean <output id="smv"></output></label><input type="range" id="sm" min="-6" max="10" step="0.5" value="-2"><div class="ends"><span>-6</span><span>10</span></div></div>
+      </div>
+      <div class="presets">
+        <button type="button" class="chip" data-p="5,75">Little data, strong prior</button>
+        <button type="button" class="chip" data-p="5,10">Little data, weak prior</button>
+        <button type="button" class="chip" data-p="200,75">Lots of data, strong prior</button>
+        <button type="button" class="chip" id="redraw">New data sample</button>
+      </div>
+      <p class="note">Simulated data: measurements with noise σ = 5 around a true mean θ = 4, marked on the axis. Each tick above the axis is one measurement.</p>
+    </div>
+  </div>
+
+  <div class="newsblk">
+    <h2 style="font-size:30px">News</h2>
+    <ul class="news" id="news"><li class="loading">Loading…</li></ul>
+  </div>
+</section>
+
+<style>
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 20px;padding:14px 0;border-top:1px solid var(--rule)}
+.tl .yr{font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap;font-size:15px;padding-top:1px;min-width:8.5em}
+.tl b{font-weight:600}
+.tl span.d{display:block;color:var(--mute);font-size:15px}
+@media(max-width:480px){.tl li{grid-template-columns:1fr}.tl .yr{min-width:0}}
+.biotop{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(20px,3.5vw,40px);align-items:start;margin-bottom:8px}
+.biophoto{width:100%;aspect-ratio:5/7;object-fit:cover;border-radius:10px;background:var(--soft)}
+.bio p{max-width:42em;margin:0 0 14px}
+@media(max-width:600px){.biotop{grid-template-columns:120px minmax(0,1fr)}}
+@media(max-width:420px){.biotop{grid-template-columns:1fr}.biophoto{width:140px}}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 28px}
+.links a{display:inline-flex;align-items:center;min-height:42px;padding:8px 16px;border-radius:8px;border:1px solid var(--rule);color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;white-space:nowrap}
+.links a:hover,.links a:focus-visible{border-color:var(--link);color:var(--link);outline:none}
+.links a.cv{background:var(--blue);border-color:var(--blue);color:#fff}
+.links a.cv:hover,.links a.cv:focus-visible{background:#16318a;color:#fff}
+</style>
+<section data-tab="bio" id="s-bio">
+  <h2>Bio</h2>
+  <div class="biotop">
+  <img class="biophoto" src="assets/avatar.jpg" alt="Portrait of Sewon Park" width="200" height="280">
+  <div>
+  <div class="bio">
+    <p>I am an Assistant Professor in the Department of Statistics at Sookmyung Women's University. Before joining the university, I worked as a Senior Engineer at Samsung SDS.</p>
+    <p>I received my Ph.D. in Statistics from Seoul National University under the supervision of Professor <a href="https://jylee749.wordpress.com/">Jaeyong Lee</a>, and my Bachelor's degree in Economics and Applied Statistics (double major) from Yonsei University Mirae Campus.</p>
+    <p>My research interests lie at the intersection of Bayesian statistics and deep learning, with a particular focus on modelling tabular and time-series data. I have worked on nonparametric Bayesian methods, synthetic data generation, time-series anomaly detection and missing data analysis. My current research develops Bayesian methods for nonparametric regression and dimension reduction, including envelope models, alongside deep generative models for tabular data.</p>
+  </div>
+  <nav class="links" id="links" aria-label="Profiles">
+    <a href="mailto:swpark0413@sookmyung.ac.kr">Email</a>
+    <a href="https://github.com/swpark0413">GitHub</a>
+  </nav>
+  </div>
+  </div>
+  <div class="grid2">
+    <div>
+      <h3>Appointments</h3>
+      <ul class="tl">
+        <li><span class="yr">2025.09 – now</span><div><b>Assistant Professor</b>, Department of Statistics, Sookmyung Women's University</div></li>
+        <li><span class="yr">2021.09 – 2025.08</span><div><b>Senior Engineer</b>, Security Algorithm Lab, Samsung SDS</div></li>
+      </ul>
+      <h3 style="margin-top:28px">Education</h3>
+      <ul class="tl">
+        <li><span class="yr">2021</span><div><b>Ph.D. in Statistics</b>, Seoul National University<span class="d">Advisor: <a href="https://jylee749.wordpress.com/">Jaeyong Lee</a></span></div></li>
+        <li><span class="yr">2015</span><div><b>B.A. in Economics and Applied Statistics</b> (double major), Yonsei University Mirae Campus</div></li>
+      </ul>
+    </div>
+    <aside>
+      <div class="panel">
+        <h3>Research grant (PI)</h3>
+        <ul>
+          <li><b>Efficient Bayesian Multivariate Regression for Missing and High-Dimensional Data</b><br><span class="sub">Core Research Program (Type A), National Research Foundation of Korea, 2026.09 – 2031.08</span></li>
+        </ul>
+      </div>
+      <div class="panel" style="margin-top:16px">
+        <h3>Contact</h3>
+        <p style="margin:6px 0 0">Department of Statistics<br>Sookmyung Women's University<br>Cheongpa-ro 47-gil 100, Yongsan-gu, Seoul</p>
+        <p style="margin:8px 0 0"><a href="mailto:swpark0413@sookmyung.ac.kr">swpark0413@sookmyung.ac.kr</a></p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<style>
+.rnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.rnav button{font:inherit;font-size:14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 13px;min-height:38px;cursor:pointer}
+.rnav button.x{border-color:color-mix(in srgb,var(--acc) 45%,var(--rule))}
+.rnav button:hover,.rnav button:focus-visible{border-color:var(--link);color:var(--link);outline:none}
+.kind{font-size:14px;color:var(--mute);margin:36px 0 0;font-weight:600}
+.rs{display:grid;grid-template-columns:180px minmax(0,1fr);gap:clamp(18px,3.5vw,40px);padding:28px 0;border-top:1px solid var(--rule);scroll-margin-top:72px}
+.rs .fg{background:var(--soft);border-radius:12px;aspect-ratio:4/3;display:grid;place-items:center;color:var(--blue)}
+.rs .fg svg{width:88%;height:88%}
+.rs.x .fg{color:var(--acc)}
+.rs h3{font-size:26px;margin:0 0 6px}
+.rs .sm{font-size:18px;color:var(--mute);margin:0 0 14px;max-width:40em}
+.rs p.b{margin:0 0 12px;max-width:44em}
+.eq{background:var(--soft);border-radius:8px;padding:12px 16px;margin:0 0 16px;overflow-x:auto;max-width:44em;font-size:15px}
+.katex{font-size:1.06em}
+.eq .katex-display{margin:0}
+.rp{margin-top:14px;font-size:15px}
+.rp b{font-weight:600;display:block;margin-bottom:4px}
+.rp ul{margin:0;padding-left:1.1em}
+.rp li{margin:3px 0}
+@media(max-width:640px){.rs{grid-template-columns:1fr}.rs .fg{max-width:220px}}
+</style>
+<section data-tab="research" id="s-research">
+  <h2>Research</h2>
+  <p class="lede">Bayesian methods for structured, high-dimensional and incomplete data: models that find low-dimensional structure, theory for how their posteriors behave, and algorithms that compute them.</p>
+  <div class="rnav" id="rnav"></div>
+  <div id="rbody"><p class="loading">Loading…</p></div>
+</section>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:0 0 6px}
+.filt{display:flex;flex-wrap:wrap;gap:8px}
+.filt button,.btn{font:inherit;font-size:14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.filt button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.filt button:focus-visible,.btn:focus-visible,.search:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.search{font:inherit;font-size:16px;flex:1 1 240px;max-width:380px;padding:9px 14px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink)}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin:12px 0 36px}
+.fp{border:1px solid var(--rule);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.fp .vn{font-size:13px;font-weight:600;color:var(--acc)}
+.fp .t{font-family:Spectral,Georgia,serif;font-size:19px;font-weight:600;line-height:1.25}
+.fp .a{color:var(--mute);font-size:14px}
+.fp .a b{color:var(--ink);font-weight:600}
+.fp .lk{margin-top:auto;padding-top:6px}
+.marks{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:14px;color:var(--mute);margin:-14px 0 24px}
+.grp{font-family:Spectral,Georgia,serif;font-size:22px;font-weight:600;margin:28px 0 4px}
+.pubs{list-style:none;margin:0;padding:0}
+.pubs>li{padding:16px 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:4px 14px}
+.pubs .y{font-variant-numeric:tabular-nums;color:var(--mute);font-size:15px;padding-top:1px}
+.pubs .t{font-weight:600}
+.pubs .a,.pubs .v{color:var(--mute);font-size:15px}
+.pubs .a b{color:var(--ink);font-weight:600}
+.pubs .v{font-style:italic}
+.lk{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:6px;align-items:center}
+.lk summary{cursor:pointer;color:var(--link);list-style:none}
+.lk summary::-webkit-details-marker{display:none}
+.lk details{display:contents}
+.lk details[open]>.box{flex-basis:100%}
+.box{background:var(--soft);border-radius:8px;padding:12px 14px;font-size:15px;line-height:1.55;margin-top:4px;color:var(--ink)}
+.box pre{margin:0;white-space:pre-wrap;font-size:13px;overflow-wrap:anywhere}
+.box .btn{margin-top:8px;min-height:36px;padding:6px 12px}
+@media(max-width:480px){.pubs>li{grid-template-columns:1fr}}
+</style>
+<section data-tab="publications" id="s-publications">
+  <h2>Publications</h2>
+  <p class="lede">Journal articles, conference papers and preprints. Abstracts and BibTeX open under each entry.</p>
+  <p class="marks"><span>* Corresponding author</span><span>† Equal contribution (co-first authors)</span></p>
+  <h3>Selected publications</h3>
+  <div class="feat" id="recent"></div>
+  <h3 style="margin-bottom:12px">All publications</h3>
+  <div class="tools">
+    <input class="search" id="q" type="search" placeholder="Search titles, authors, venues" aria-label="Search publications">
+    <div class="filt" id="filt" role="group" aria-label="Filter by area"></div>
+  </div>
+  <div id="pubs"><p class="loading">Loading…</p></div>
+</section>
+
+<style>
+.courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.course{border:1px solid var(--rule);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column}
+.course .ko{color:var(--mute);font-size:15px;margin:2px 0 8px}
+.course p{margin:0;font-size:15px}
+.course .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:12px;align-items:center}
+.tag{font-size:13px;background:var(--soft);border-radius:4px;padding:2px 8px}
+.tag.term{background:var(--blue);color:#fff}
+.course .btn{margin-top:12px;align-self:flex-start;border-radius:8px}
+.syl{margin-top:24px;border:1px solid var(--rule);border-radius:12px;padding:clamp(18px,3vw,32px)}
+.syl .head{display:flex;justify-content:space-between;gap:12px;align-items:start;flex-wrap:wrap;margin-bottom:8px}
+.md{max-width:48em}
+.md h2{font-size:24px;margin:26px 0 8px}
+.md h3{font-size:20px;margin:22px 0 6px}
+.md hr{border:0;border-top:1px solid var(--rule);margin:20px 0}
+.md p{margin:6px 0}
+.md .tw{overflow-x:auto}
+.md table{border-collapse:collapse;font-size:15px;margin:8px 0;min-width:320px}
+.md th,.md td{border-bottom:1px solid var(--rule);padding:6px 12px 6px 0;text-align:left;vertical-align:top}
+.md th{font-weight:600}
+</style>
+<section data-tab="teaching" id="s-teaching">
+  <h2>Teaching</h2>
+  <p class="lede">Courses at the Department of Statistics, Sookmyung Women's University. Open a syllabus for the schedule, materials and grading.</p>
+  <div class="courses" id="courses"><p class="loading">Loading…</p></div>
+  <div class="syl" id="syl" hidden>
+    <div class="head"><h2 id="sylt" style="margin:0"></h2><button class="btn" id="sylx" type="button">Close</button></div>
+    <div class="md" id="sylb"></div>
+  </div>
+</section>
+
+<style>
+.people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:600px){.people{grid-template-columns:1fr}}
+.person{border:1px solid var(--rule);border-radius:10px;padding:16px 18px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:2px 14px;align-items:start}
+.av{width:56px;height:56px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-family:Spectral,serif;font-size:20px;font-weight:600;grid-row:span 3;overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover}
+.person b{font-weight:600}
+.person.open{border-style:dashed}
+.person .r{font-size:14px;color:var(--mute)}
+.person .tp{font-size:14px}
+.alum{list-style:none;margin:0;padding:0}
+.alum li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 20px;padding:12px 0;border-top:1px solid var(--rule)}
+.alum .yr{color:var(--mute);font-size:15px;white-space:nowrap;min-width:6em;font-variant-numeric:tabular-nums}
+@media(max-width:480px){.alum li{grid-template-columns:1fr}}
+.join{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.join .panel p{margin:6px 0 0}
+</style>
+<section data-tab="students" id="s-students">
+  <h2>Students</h2>
+  <p class="lede">Members of the Bayesian Statistics Lab, past and present.</p>
+  <h3>Current members</h3>
+  <div id="current" style="margin-top:12px"><p class="loading">Loading…</p></div>
+  <h3 style="margin-top:36px">Alumni</h3>
+  <div id="alumni" style="margin-top:8px"></div>
+  <h3 style="margin-top:44px">Join the lab</h3>
+  <div class="join" style="margin-top:12px">
+    <div class="panel"><h3>Master's students</h3><p>The lab takes master's students in the Department of Statistics. Thesis topics come from the lab's core themes or their applied extensions.</p></div>
+    <div class="panel"><h3>Undergraduate interns, 2027</h3><p>Now recruiting two interns, open to students from any department. Interns start in April or September 2027 and stay for at least two semesters. <a href="#home" id="toIntern">See the full notice</a>.</p></div>
+    <div class="panel"><h3>Get in touch</h3><p>Interested? Just send an email to <a href="mailto:swpark0413@sookmyung.ac.kr">swpark0413@sookmyung.ac.kr</a>. No application materials needed.</p></div>
+  </div>
+</section>
+
+</main>
+
+<style>
+footer{border-top:1px solid var(--rule);padding:24px 0 40px;font-size:14px;color:var(--mute)}
+</style>
+<footer><div class="wrap">© <span id="yr">2026</span> Sewon Park · Bayesian Statistics Lab, Department of Statistics, Sookmyung Women's University</div></footer>
+
+<script>
+{
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const okUrl=u=>typeof u==='string'&&(/^https:\/\//.test(u)||/^mailto:/.test(u)||/^#[a-z-]+$/.test(u));
+const links=o=>Object.entries(o||{}).filter(([,u])=>okUrl(u)).map(([k,u])=>`<a href="${esc(u)}">${esc(k)}</a>`).join('');
+const load=f=>fetch('data/'+f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(f);return r.json()});
+const ME='Sewon Park';
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmtDate=d=>{const [y,m,dd]=String(d||'').split('-');if(!m)return esc(y);return (dd?+dd+' ':'')+MON[+m-1]+' '+esc(y)};
+const bold=a=>esc(a).replace(/Sewon Park([*†]?)/g,'<b>Sewon Park$1</b>');
+const fail=(id,f)=>{document.getElementById(id).innerHTML=`<p class="empty">Could not load ${esc(f)}.</p>`};
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+/* tabs */
+const tabs=['home','bio','research','publications','teaching','students'];
+const show=()=>{
+ const h=location.hash.slice(1);const t=tabs.includes(h)?h:'home';
+ tabs.forEach(x=>document.getElementById('s-'+x).classList.toggle('on',x===t));
+ document.querySelectorAll('#tabbar a').forEach(a=>{if(a.getAttribute('href')==='#'+t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+};
+window.addEventListener('hashchange',()=>{show();const tb=document.querySelector('.tabs');if(window.scrollY>tb.offsetTop)window.scrollTo({top:tb.offsetTop})});
+show();
+
+/* profile links + CV */
+load('profile.json').then(p=>{
+ const L=[];
+ if(okUrl(p.cv_url))L.push(`<a class="cv" href="${esc(p.cv_url)}">Download CV</a>`);
+ if(p.email)L.push(`<a href="mailto:${esc(p.email)}">Email</a>`);
+ L.push(links(p.links));
+ document.getElementById('links').innerHTML=L.join('');
+}).catch(()=>{});
+
+/* announcements */
+load('news.json').then(n=>{
+ n.sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0)||String(b.date).localeCompare(String(a.date)));
+ document.getElementById('news').innerHTML=n.length?n.slice(0,6).map(x=>`<li class="${x.pinned?'pin':''}"><time>${fmtDate(x.date)}</time><div>${x.pinned?'<span class="pinlab">Pinned</span>':''}<b>${okUrl(x.link)?`<a href="${esc(x.link)}">${esc(x.title)}</a>`:esc(x.title)}</b>${x.body?`<p>${esc(x.body)}</p>`:''}</div></li>`).join(''):'<li class="empty">No announcements yet.</li>';
+}).catch(()=>fail('news','news.json'));
+
+/* publications */
+const areas=[['all','All'],['bayes','Bayesian statistics'],['dl','Deep learning']];
+const groups=[['preprint','Preprints'],['journal','Journal articles'],['conference','Conference papers']];
+let pubs=[],cur='all',q='';
+const filt=document.getElementById('filt'),box=document.getElementById('pubs');
+const absHtml=t=>esc(t).replace(/\\(?:textit|emph)\{([^{}]*)\}/g,'<i>$1</i>').replace(/\\textbf\{([^{}]*)\}/g,'<b>$1</b>');
+const pubItem=p=>`<li><span class="y">${esc(p.year)}</span><div><div class="t">${esc(p.title)}</div><div class="a">${bold(p.authors)}</div>${p.venue?`<div class="v">${esc(p.venue)}</div>`:''}<div class="lk">${links(p.links)}${p.abstract?`<details data-abs="1"><summary>Abstract</summary><div class="box">${absHtml(p.abstract)}</div></details>`:''}${p.bib?`<details data-bib="${esc(p.bib)}"><summary>BibTeX</summary><div class="box"><pre>Loading…</pre><button class="btn" type="button" data-copy>Copy</button></div></details>`:''}</div></div></li>`;
+const renderPubs=()=>{
+ filt.innerHTML=areas.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${k===cur}">${l}</button>`).join('');
+ const ql=q.toLowerCase();
+ const list=pubs.filter(p=>(cur==='all'||p.area===cur)&&(!ql||(p.title+' '+p.authors+' '+(p.venue||'')).toLowerCase().includes(ql)));
+ if(!list.length){box.innerHTML='<p class="empty">No matching papers.</p>';return}
+ const known=groups.map(g=>g[0]);
+ const gs=[...groups,['other','Other']].map(([k,h])=>[h,list.filter(p=>k==='other'?!known.includes(p.type):p.type===k)]).filter(g=>g[1].length);
+ box.innerHTML=gs.map(([h,g])=>`<div class="grp">${h}</div><ul class="pubs">${g.sort((a,b)=>(b.year||0)-(a.year||0)).map(pubItem).join('')}</ul>`).join('');
+};
+filt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;renderPubs()});
+document.getElementById('q').addEventListener('input',e=>{q=e.target.value;renderPubs()});
+box.addEventListener('toggle',e=>{
+ const d=e.target;if(d.open&&d.dataset.abs&&!d.dataset.done){d.dataset.done=1;if(d.textContent.includes('$'))typeset(d);return}
+ if(!d.open||!d.dataset.bib||d.dataset.done)return;d.dataset.done=1;
+ const pre=d.querySelector('pre');
+ if(!/^data\/bib\/[\w-]+\.bib$/.test(d.dataset.bib)){pre.textContent='Unavailable';return}
+ fetch(d.dataset.bib,{cache:'no-cache'}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{pre.textContent=t.trim()}).catch(()=>{pre.textContent='Could not load BibTeX.'});
+},true);
+box.addEventListener('click',e=>{
+ const b=e.target.closest('[data-copy]');if(!b)return;
+ const t=b.previousElementSibling.textContent;
+ navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied';setTimeout(()=>{b.textContent='Copy'},1500)}).catch(()=>{const r=document.createRange();r.selectNodeContents(b.previousElementSibling);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press Ctrl+C'});
+});
+load('publications.json').then(p=>{
+ pubs=p;renderPubs();
+ const fe=p.filter(x=>x.featured);const rec=(fe.length?fe:[...p]).sort((a,b)=>(b.year||0)-(a.year||0)).slice(0,3);
+ document.getElementById('recent').innerHTML=rec.map(x=>`<div class="fp"><span class="vn">${(v=>esc(v.includes(String(x.year))?v:v+' · '+x.year))(x.type==='preprint'?'Preprint':x.venue.split(' (')[0].split(',')[0])}</span><span class="t">${esc(x.title)}</span><span class="a">${bold(x.authors)}</span><div class="lk">${links(x.links)}</div></div>`).join('');
+}).catch(()=>fail('pubs','publications.json'));
+
+
+/* research */
+const FIG={
+ sdr:`<svg viewBox="0 0 160 120" fill="none"><line x1="14" y1="104" x2="146" y2="16" stroke="currentColor" stroke-width="3"/>${[[40,62],[52,92],[66,58],[78,84],[92,46],[104,72],[118,40],[128,62],[58,74],[110,56]].map(([x,y])=>{const t=((x-14)*132+(104-y)*88)/(132*132+88*88);const px=14+t*132,py=104-t*88;return `<line x1="${x}" y1="${y}" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="2 3"/><circle cx="${x}" cy="${y}" r="4" fill="currentColor" fill-opacity=".55"/>`}).join('')}</svg>`,
+ envelope:`<svg viewBox="0 0 160 120" fill="none"><ellipse cx="80" cy="60" rx="66" ry="26" transform="rotate(-24 80 60)" stroke="currentColor" stroke-opacity=".4" stroke-width="2"/><rect x="18" y="51" width="124" height="18" rx="9" transform="rotate(-24 80 60)" fill="currentColor" fill-opacity=".18"/><line x1="80" y1="60" x2="128" y2="39" stroke="currentColor" stroke-width="3.5"/><path d="M128 39l-10 0l4 8z" fill="currentColor"/><circle cx="80" cy="60" r="3.5" fill="currentColor"/></svg>`,
+ covariance:`<svg viewBox="0 0 160 120" fill="none"><line x1="14" y1="104" x2="150" y2="104" stroke="currentColor" stroke-opacity=".4"/>${[78,56,40,14,13,12,11,10,10,9,9,8,8,7].map((h,i)=>`<rect x="${18+i*9.4}" y="${104-h}" width="6" height="${h}" rx="1.5" fill="currentColor" fill-opacity="${i<3?.85:.35}"/>`).join('')}<path d="M18 ${104-92}L27 ${104-66}L37 ${104-48}L46 ${104-20}L84 ${104-14}L150 ${104-3}" stroke="var(--acc)" stroke-width="2" stroke-dasharray="4 3"/></svg>`,
+ np:`<svg viewBox="0 0 160 120" fill="none"><path d="M10 84 C 24 84, 30 80, 44 80 L 44 46 C 52 46, 58 47, 64 46 C 70 46, 74 18, 78 18 C 82 18, 86 46, 92 46 C 106 46, 112 70, 126 72 C 136 73, 142 64, 150 60" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>${[[10,44],[44,64],[64,92],[92,150]].map(([a,b])=>`<line x1="${a}" y1="104" x2="${b}" y2="104" stroke="currentColor" stroke-opacity=".45" stroke-width="5" stroke-linecap="round"/>`).join('')}</svg>`,
+ computation:`<svg viewBox="0 0 160 120" fill="none"><rect x="16" y="14" width="128" height="92" rx="6" stroke="currentColor" stroke-width="2.5"/><path d="M34 86 L70 24 L104 62 L144 40 L118 106 L92 70 L60 92" stroke="var(--acc)" stroke-width="2.2" stroke-linejoin="round"/>${[[70,24],[144,40],[118,106]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.5" fill="var(--acc)"/>`).join('')}<circle cx="34" cy="86" r="4.5" fill="currentColor"/></svg>`,
+ missing:`<svg viewBox="0 0 160 120" fill="none">${Array.from({length:30},(_,k)=>{const i=k%6,j=Math.floor(k/6);const miss=[2,9,13,17,22,26,28].includes(k);const imp=[9,22,28].includes(k);return `<rect x="${17+i*22}" y="${10+j*21}" width="18" height="17" rx="3" ${miss?(imp?'fill="var(--acc)" fill-opacity=".8"':'stroke="currentColor" stroke-opacity=".5" stroke-dasharray="3 2"'):'fill="currentColor" fill-opacity=".3"'}/>`}).join('')}</svg>`,
+ synthetic:`<svg viewBox="0 0 160 120" fill="none"><path d="M10 70 C 26 40, 38 92, 54 62 S 84 30, 98 58 S 128 88, 150 50" stroke="currentColor" stroke-width="3"/><path d="M10 78 C 26 50, 38 98, 54 70 S 84 40, 98 66 S 128 94, 150 58" stroke="currentColor" stroke-opacity=".45" stroke-width="2" stroke-dasharray="5 4"/><circle cx="76" cy="20" r="6" fill="var(--acc)"/><line x1="76" y1="28" x2="76" y2="46" stroke="var(--acc)" stroke-width="2" stroke-dasharray="2 3"/></svg>`,
+ anomaly:`<svg viewBox="0 0 160 120" fill="none"><rect x="10" y="44" width="140" height="34" rx="6" fill="currentColor" fill-opacity=".12"/><path d="M10 64 L22 58 L34 66 L46 56 L58 64 L70 60 L82 24 L94 62 L106 58 L118 66 L130 57 L142 63 L150 60" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><circle cx="82" cy="24" r="7" fill="none" stroke="var(--acc)" stroke-width="2.5"/><circle cx="82" cy="24" r="3" fill="var(--acc)"/></svg>`,
+ spatial:`<svg viewBox="0 0 160 120" fill="none">${(()=>{const P=[[22,30],[60,20],[100,34],[140,22],[36,72],[78,62],[120,76],[56,102],[104,104]];const E=[[0,1],[1,2],[2,3],[0,4],[4,5],[5,2],[5,6],[6,3],[4,7],[7,8],[8,6],[1,5]];return E.map(([a,b])=>`<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}" stroke="currentColor" stroke-opacity=".5" stroke-width="2.5"/>`).join('')+P.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${[5,8,6,9,7,10,6,5,8][i]}" fill="currentColor" fill-opacity="${[.4,.8,.55,.9,.6,1,.5,.35,.7][i]}"/>`).join('')})()}</svg>`
+};
+const addCss=h=>{const l=document.createElement('link');l.rel='stylesheet';l.href=h;document.head.appendChild(l)};
+const addJs=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+let katexP=null;
+const typeset=el=>{
+ if(!katexP){const K='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/';addCss(K+'katex.min.css');katexP=addJs(K+'katex.min.js').then(()=>addJs(K+'contrib/auto-render.min.js'))}
+ katexP.then(()=>renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})).catch(()=>{});
+};
+const rbody=document.getElementById('rbody'),rnav=document.getElementById('rnav');
+Promise.all([load('research.json'),load('publications.json').catch(()=>[])]).then(([R,P])=>{
+ const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+ const sec=r=>{const ps=(r.papers||[]).map(i=>byId[i]).filter(Boolean);
+  return `<article class="rs${r.group==='ext'?' x':''}" id="r-${esc(r.id)}"><div class="fg" aria-hidden="true">${FIG[r.figure]||''}</div><div><h3>${esc(r.title)}</h3><p class="sm">${esc(r.summary)}</p>${r.equation?`<div class="eq">$$${esc(r.equation)}$$</div>`:''}${(r.paragraphs||[]).map(t=>`<p class="b">${esc(t)}</p>`).join('')}${ps.length?`<div class="rp"><b>Related papers</b><ul>${ps.map(p=>`<li>${okUrl(Object.values(p.links||{})[0])?`<a href="${esc(Object.values(p.links)[0])}">${esc(p.title)}</a>`:esc(p.title)} <span class="sub">(${esc(p.type==='preprint'?'preprint':p.venue.split(' (')[0].split(',')[0])}${String(p.venue).includes(String(p.year))?'':', '+esc(p.year)})</span></li>`).join('')}</ul></div>`:''}</div></article>`};
+ const core=R.filter(r=>r.group!=='ext'),ext=R.filter(r=>r.group==='ext');
+ rbody.innerHTML=`<p class="kind">Core themes</p>${core.map(sec).join('')}${ext.length?`<p class="kind">Applied extensions</p>${ext.map(sec).join('')}`:''}`;
+ if(R.some(r=>JSON.stringify(r).includes('$')))typeset(rbody);
+ rnav.innerHTML=R.map(r=>`<button type="button" class="${r.group==='ext'?'x':''}" data-r="${esc(r.id)}">${esc(r.title)}</button>`).join('');
+}).catch(()=>fail('rbody','research.json'));
+rnav.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const t=document.getElementById('r-'+b.dataset.r);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
+
+/* teaching */
+let courses=[];
+const libs=()=>window.marked&&window.DOMPurify?Promise.resolve():Promise.all([
+ 'https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js',
+ 'https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js'
+].map(src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})));
+const syl=document.getElementById('syl'),sylb=document.getElementById('sylb');
+const openSyl=i=>{
+ const c=courses[i];if(!c||!/^data\/syllabus\/[\w-]+\.md$/.test(c.syllabus||''))return;
+ document.getElementById('sylt').textContent=c.title;
+ sylb.innerHTML='<p class="loading">Loading…</p>';syl.hidden=false;syl.scrollIntoView({behavior:'smooth',block:'start'});
+ Promise.all([libs(),fetch(c.syllabus,{cache:'no-cache'}).then(r=>r.ok?r.text():Promise.reject())]).then(([,md])=>{
+  sylb.innerHTML=DOMPurify.sanitize(marked.parse(md));
+  sylb.querySelectorAll('table').forEach(t=>{const w=document.createElement('div');w.className='tw';t.replaceWith(w);w.appendChild(t)});
+ }).catch(()=>{sylb.innerHTML='<p class="empty">Could not load the syllabus.</p>'});
+};
+document.getElementById('sylx').addEventListener('click',()=>{syl.hidden=true});
+document.getElementById('courses').addEventListener('click',e=>{const b=e.target.closest('[data-syl]');if(b)openSyl(+b.dataset.syl)});
+load('teaching.json').then(c=>{
+ courses=c;
+ document.getElementById('courses').innerHTML=c.length?c.map((x,i)=>`<div class="course"><h3>${esc(x.title)}</h3>${x.korean?`<div class="ko">${esc(x.korean)}</div>`:'<div class="ko"></div>'}<p>${esc(x.description)}</p>${x.links&&Object.keys(x.links).length?`<div class="lk">${links(x.links)}</div>`:''}${x.syllabus?`<button class="btn" type="button" data-syl="${i}">View syllabus</button>`:''}<div class="meta">${(x.terms||[]).map(t=>`<span class="tag term">${esc(t)}</span>`).join('')}${x.level?`<span class="tag">${esc(x.level)}</span>`:''}${(x.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div></div>`).join(''):'<p class="empty">No courses listed.</p>';
+}).catch(()=>fail('courses','teaching.json'));
+
+/* students */
+load('students.json').then(s=>{
+ const cu=s.current||[],al=s.alumni||[];
+ const av=p=>`<span class="av"><img src="${esc(/^assets\/[\w./-]+\.(jpe?g|png|webp)$/i.test(p.photo||'')?p.photo:'assets/students/default.jpg')}" alt=""></span>`;
+ document.getElementById('current').innerHTML=cu.length?`<div class="people">${cu.map(p=>p.name?`<div class="person">${av(p)}<b>${esc(p.name)}${p.korean?` <span class="r">${esc(p.korean)}</span>`:''}</b><span class="r">${esc(p.program)}${p.since?', since '+esc(p.since):''}</span>${p.topic?`<span class="tp">${esc(p.topic)}</span>`:''}</div>`:`<div class="person open">${av(p)}<b>${esc(p.program||'Student')}</b><span class="r">${p.since?'Since '+esc(p.since):'Profile coming soon'}</span></div>`).join('')}</div>`:'<p class="empty">The member list will be posted here.</p>';
+ document.getElementById('alumni').innerHTML=al.length?`<ul class="alum">${al.map(p=>`<li><span class="yr">${esc(p.years)}</span><div><b>${esc(p.name)}</b> <span class="sub">${esc(p.program)}</span>${p.thesis?`<div class="sub">Thesis: ${esc(p.thesis)}</div>`:''}${p.now?`<div class="sub">Now: ${esc(p.now)}</div>`:''}</div></li>`).join('')}</ul>`:'<p class="empty">Alumni will be listed here.</p>';
+}).catch(()=>fail('current','students.json'));
+
+
+/* Bayesian demo: normal mean, known noise */
+const SIG=5,TRUE=4,D0=-8,D1=12,G=400,xs=Array.from({length:G},(_,i)=>D0+(i+0.5)*(D1-D0)/G);
+const npdf=(x,m,sd)=>Math.exp(-((x-m)**2)/(2*sd*sd))/(sd*Math.sqrt(2*Math.PI));
+const mul=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const rnorm=r=>Math.sqrt(-2*Math.log(1-r()))*Math.cos(2*Math.PI*r());
+let seed=7,data=[];
+const genData=()=>{const r=mul(seed);data=Array.from({length:200},()=>TRUE+SIG*rnorm(r))};
+genData();
+const st={n:5,k:70,m0:-2};
+const tauOf=k=>10*Math.pow(0.02,k/100);
+const bf=document.getElementById('bfig');
+const post=()=>{const tau=tauOf(st.k),n=st.n,yb=n?data.slice(0,n).reduce((p,q)=>p+q,0)/n:0;const pp=1/(tau*tau),dp=n/(SIG*SIG),prec=pp+dp;return{tau,n,yb,pm:(st.m0*pp+yb*dp)/prec,psd:Math.sqrt(1/prec),wp:pp/prec}};
+const drawB=()=>{
+ const W=bf.clientWidth,H=bf.clientHeight;if(!W||!H)return;
+ const P=post(),L=12,R=12,T=26,B=30,pw=W-L-R,ph=H-T-B;
+ const pr=xs.map(x=>npdf(x,st.m0,P.tau)),po=xs.map(x=>npdf(x,P.pm,P.psd)),lk=P.n?xs.map(x=>npdf(x,P.yb,SIG/Math.sqrt(P.n))):null;
+
+ const ymax=Math.max(...pr,...po,...(lk||[0]))*1.08;
+ const X=x=>L+(x-D0)/(D1-D0)*pw,Y=v=>T+ph-Math.min(v,ymax)/ymax*ph;
+ const line=arr=>arr.map((v,i)=>(i?'L':'M')+X(xs[i]).toFixed(1)+','+Y(v).toFixed(1)).join('');
+ const lo=P.pm-1.96*P.psd,hi=P.pm+1.96*P.psd;
+ let o=`<line x1="${L}" x2="${L+pw}" y1="${T+ph}" y2="${T+ph}" stroke="var(--rule)"/>`;
+ o+=[-8,-4,0,4,8,12].map(v=>`<line x1="${X(v)}" x2="${X(v)}" y1="${T+ph}" y2="${T+ph+5}" stroke="var(--rule)"/><text x="${X(v)}" y="${T+ph+20}" text-anchor="${v===D0?'start':v===D1?'end':'middle'}">${v}</text>`).join('');
+ {let area='';xs.forEach((x,i)=>{if(x>=lo&&x<=hi)area+=(area?'L':'M')+X(x).toFixed(1)+','+Y(po[i]).toFixed(1)});if(area)o+=`<path d="${area}L${X(Math.min(hi,D1)).toFixed(1)},${T+ph}L${X(Math.max(lo,D0)).toFixed(1)},${T+ph}Z" fill="var(--acc)" fill-opacity=".16"/>`}
+ o+=data.slice(0,P.n).filter(v=>v>D0&&v<D1).map(v=>`<line x1="${X(v).toFixed(1)}" x2="${X(v).toFixed(1)}" y1="${T+ph-7}" y2="${T+ph}" stroke="var(--mute)" stroke-opacity=".45"/>`).join('');
+ o+=`<path d="${line(pr)}" fill="none" stroke="#6f86d6" stroke-width="2.2"/>`;
+ if(lk)o+=`<path d="${line(lk)}" fill="none" stroke="var(--mute)" stroke-width="1.6" stroke-dasharray="5 4"/>`;
+ o+=`<path d="${line(po)}" fill="none" stroke="var(--acc)" stroke-width="3"/>`;
+ o+=`<line x1="${X(TRUE)}" x2="${X(TRUE)}" y1="${T+ph}" y2="${T+ph+9}" stroke="var(--ink)" stroke-width="2.5"/>`;
+ o+=`<text x="${W<460?L+2:L+pw-2}" y="14" text-anchor="${W<460?'start':'end'}"><tspan fill="#6f86d6">— prior${W<460?'':' π(θ)'}</tspan>${lk?`  <tspan fill="var(--mute)">- - likelihood${W<460?'':' p(y|θ)'}</tspan>`:''}  <tspan fill="var(--acc)">— posterior${W<460?'':' π(θ|y)'}</tspan></text>`;
+ bf.innerHTML=o;
+ document.getElementById('read').innerHTML=`<span>Posterior mean <b>${P.pm.toFixed(2)}</b></span><span>95% credible interval <b>[${lo.toFixed(2)}, ${hi.toFixed(2)}]</b></span><span>width <b>${(hi-lo).toFixed(2)}</b></span>${P.n?`<span>sample mean <b>${P.yb.toFixed(2)}</b></span>`:''}`;
+ const wp=Math.round(P.wp*100);
+ document.getElementById('wp').style.width=wp+'%';document.getElementById('wd').style.width=(100-wp)+'%';
+ document.getElementById('wpl').textContent=`prior mean ${wp}%`;document.getElementById('wdl').textContent=P.n?`sample mean ${100-wp}%`:'no data yet';
+ document.getElementById('snv').textContent='n = '+P.n;document.getElementById('ssv').textContent='sd '+P.tau.toFixed(2);document.getElementById('smv').textContent=(+st.m0).toFixed(1);
+};
+const sn=document.getElementById('sn'),ss=document.getElementById('ss'),smi=document.getElementById('sm');
+const changed=()=>{drawB()};
+sn.addEventListener('input',()=>{st.n=+sn.value;changed()});
+ss.addEventListener('input',()=>{st.k=+ss.value;changed()});
+smi.addEventListener('input',()=>{st.m0=+smi.value;changed()});
+document.querySelector('.presets').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id==='redraw'){seed++;genData();changed();return}
+ if(b.dataset.p){const [n,k]=b.dataset.p.split(',').map(Number);st.n=n;st.k=k;sn.value=n;ss.value=k;changed()}
+});
+typeset(document.querySelector('.dtext'));
+const ro2=new ResizeObserver(()=>{drawB()});ro2.observe(bf);
+
+
+/* day/night toggle */
+const tb=document.getElementById('themebtn');
+const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
+const MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+const curTheme=()=>document.documentElement.getAttribute('data-sp')==='dark'?'dark':'light';
+const paintBtn=()=>{const d=curTheme()==='dark';tb.innerHTML=d?SUN:MOON;tb.title=d?'Switch to day colours':'Switch to night colours'};
+const applyTheme=t=>{document.documentElement.setAttribute('data-sp',t);paintBtn();drawB()};
+tb.addEventListener('click',()=>{const t=curTheme()==='dark'?'light':'dark';try{sessionStorage.setItem('sp-theme',t)}catch(e){}applyTheme(t)});
+paintBtn();
+setInterval(()=>{let m=null;try{m=sessionStorage.getItem('sp-theme')}catch(e){}if(m)return;const h=new Date().getHours(),t=(h>=19||h<7)?'dark':'light';if(t!==curTheme())applyTheme(t)},600000);
+
+
+/* internship details */
+document.getElementById('toIntern').addEventListener('click',()=>{setTimeout(()=>setIntern(true),50)});
+const ib=document.getElementById('internBtn'),ip=document.getElementById('intern');
+const setIntern=o=>{ip.hidden=!o;ib.setAttribute('aria-expanded',o);ib.textContent=o?'Hide details':'View details';if(o)ip.scrollIntoView({behavior:'smooth',block:'nearest'})};
+ib.addEventListener('click',()=>setIntern(ip.hidden));
+document.getElementById('internX').addEventListener('click',()=>{setIntern(false);ib.focus()});
+
+/* header picture */
+const s=document.getElementById('fig');
+const dn=(x,m,sd)=>Math.exp(-((x-m)**2)/(2*sd*sd))/(sd*Math.sqrt(2*Math.PI));
+const ticks=[0.4,0.9,1.1,1.3,1.6,0.7,1.9,1.2,0.8,1.5];
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const x0=-4,x1=5.5,top=40,base=H-22;
+ const X=x=>(x-x0)/(x1-x0)*W;
+ const ymax=dn(0,0,0.42);
+ const Y=v=>base-v/ymax*(base-top);
+ const path=f=>{let d='';for(let i=0;i<=160;i++){const x=x0+(x1-x0)*i/160;d+=(i?'L':'M')+X(x).toFixed(1)+','+Y(f(x)).toFixed(1)}return d};
+ const pr=x=>dn(x,0,1.6),lk=x=>dn(x,1.15,0.6),po=x=>dn(x,1.08,0.42);
+ s.innerHTML=`<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a4d" stop-opacity=".55"/><stop offset="1" stop-color="#ff6a4d" stop-opacity="0"/></linearGradient></defs>`+
+ `<line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="rgba(255,255,255,.35)"/>`+
+ `<path d="${path(pr)}" fill="none" stroke="#9fb3f0" stroke-width="2"/>`+
+ `<path d="${path(lk)}" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="5 5" opacity=".9"/>`+
+ `<path d="${path(po)}L${X(x1)},${base}L${X(x0)},${base}Z" fill="url(#g)"/>`+
+ `<path class="post" d="${path(po)}" fill="none" stroke="#ff6a4d" stroke-width="3"/>`+
+ ticks.map(d=>`<line x1="${X(d)}" x2="${X(d)}" y1="${base+4}" y2="${base+14}" stroke="#fff" stroke-width="1.5"/>`).join('');
+ const p=s.querySelector('.post');
+ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&!s.dataset.done){const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.getBoundingClientRect();p.style.transition='stroke-dashoffset 1.4s ease-out';p.style.strokeDashoffset=0;s.dataset.done=1}
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>

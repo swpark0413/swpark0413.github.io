@@ -1,0 +1,105 @@
+[
+ {
+  "id": "nonparametrics",
+  "group": "core",
+  "figure": "np",
+  "title": "Bayesian nonparametrics",
+  "summary": "Function estimation that adapts to unknown and uneven smoothness.",
+  "paragraphs": [
+   "Functions met in practice are often smooth in some places and rough in others, with jumps, sharp peaks and flat stretches. A smoother with a fixed basis has to trade one against the other. Bayesian nonparametric models instead let the complexity of the model grow with the data: priors on infinite-dimensional objects, such as random measures, Gaussian processes or random basis expansions whose number of terms, locations and scales are all random, let the model spend complexity only where the data ask for it.",
+   "Beyond flexibility, Bayesian nonparametrics raises questions that drive much of the field. How fast does the posterior concentrate around the true function, and can it adapt to a smoothness that is unknown in advance? How should priors be built when the regression function depends on many variables through interactions? And how can posteriors over models of varying size be computed at scale?"
+  ],
+  "papers": [
+   "sinica_1",
+   "preprint_1",
+   "preprint_3"
+  ]
+ },
+ {
+  "id": "computation",
+  "group": "core",
+  "figure": "computation",
+  "title": "Bayesian computation",
+  "summary": "Algorithms that make Bayesian inference possible in complex models.",
+  "paragraphs": [
+   "A Bayesian model is only as useful as our ability to compute its posterior. Markov chain Monte Carlo is the workhorse, but two situations are hard for standard samplers: parameters that live on constrained spaces, such as bounded sets or matrix manifolds, and models whose dimension is itself unknown, such as adaptive basis expansions.",
+   "Gradient-based samplers that make long, directed moves have become standard tools. Current questions include how samplers can respect constraints, how quickly they converge in high dimensions, and how to move efficiently between models of different dimension. Theory on mixing times and practical algorithms go hand in hand."
+  ],
+  "papers": [
+   "icml2026",
+   "preprint_3"
+  ]
+ },
+ {
+  "id": "dr-envelope",
+  "group": "core",
+  "figure": "envelope",
+  "title": "Dimension reduction and envelope models",
+  "summary": "Finding the low-dimensional structure that carries the information in a regression.",
+  "paragraphs": [
+   "Modern regression problems often have many predictors, yet the response typically depends on them only through a few linear combinations. Sufficient dimension reduction (SDR) looks for the smallest subspace of the predictors such that, once the projection onto it is known, the remaining variation says nothing more about the response. Unlike principal components it targets the regression itself, and unlike variable selection it does not assume that only a few original variables matter.",
+   "Envelope models, introduced by R. Dennis Cook, apply a related idea to multivariate regression: part of the variation in the responses or predictors is immaterial to the effects of interest. Estimating the coefficients within the smallest subspace that contains them sets that variation aside, and can be far more efficient than ordinary least squares.",
+   "Both ideas lead to inference on subspaces and their dimensions. This raises statistical and computational questions: how to quantify uncertainty about a subspace and choose its dimension, how to place priors on matrix manifolds, and how to compute posteriors there efficiently."
+  ],
+  "papers": []
+ },
+ {
+  "id": "covariance",
+  "group": "core",
+  "figure": "covariance",
+  "title": "High-dimensional covariance and eigenstructure",
+  "summary": "Bayesian inference for eigenvalues, eigenvectors and the number of dominant components when the dimension is large.",
+  "paragraphs": [
+   "When the number of variables is comparable to or larger than the sample size, the sample covariance matrix stops being a reliable guide: its largest eigenvalues are biased upward, its smallest downward, and its leading eigenvectors can be inconsistent. Standard Bayesian priors such as the inverse-Wishart inherit the same problem.",
+   "Random matrix theory describes these distortions precisely, and the spiked covariance model, in which a few large eigenvalues stand out from a bulk of noise, is a standard framework for principal component analysis in high dimensions. Bayesian approaches aim to correct the bias in eigenvalues, recover eigenvectors, estimate how many components there are and quantify the uncertainty in all three."
+  ],
+  "papers": [
+   "ba_1",
+   "preprint_2"
+  ]
+ },
+ {
+  "id": "missing-synthetic",
+  "group": "ext",
+  "figure": "missing",
+  "title": "Missing and synthetic data",
+  "summary": "Learning the distribution of complex tabular and time-series data to fill in what is missing and generate what is needed.",
+  "paragraphs": [
+   "Real tabular data are incomplete, often heavily so, and they mix continuous, count, ordinal and categorical variables. Dropping incomplete rows wastes information and can bias conclusions. Good imputation has to respect each variable's type and the dependence between variables, and multiple imputation should carry the uncertainty about what was not observed into the final analysis.",
+   "Synthetic data let us share, augment and stress-test data without exposing the original records. Generative modelling for images and text has advanced rapidly, and a growing range of approaches is now being brought to tabular and time-series data. These data pose challenges of their own: mixed variable types, irregular sampling, strong dependence and, often, small samples.",
+   "Both problems rest on modelling the joint distribution of the data well. A central question is how to combine the flexibility of modern generative models with the calibrated uncertainty that valid statistical inference requires, and how to judge whether imputed or synthetic data preserve the relationships an analyst cares about."
+  ],
+  "papers": [
+   "ieee_tsm",
+   "kdd22",
+   "ieee_bigdata"
+  ]
+ },
+ {
+  "id": "anomaly",
+  "group": "ext",
+  "figure": "anomaly",
+  "title": "Anomaly detection",
+  "summary": "Finding the observations that do not fit, in multivariate time series and beyond.",
+  "paragraphs": [
+   "Anomaly detection asks which observations depart from normal behaviour: a failing sensor, a fraudulent transaction, an intrusion in a network. Anomalies are rare and seldom labelled, so detectors are usually trained without supervision on data that are mostly normal, and in multivariate time series they must account for dependence across variables and over time.",
+   "Detectors measure how unusual an observation is in different ways: by how poorly a model reconstructs it, by how low its estimated density is, or by how far it falls from a forecast. Open questions include which of these measures to trust in a given setting, how to set thresholds with few or no labels, and whether anomalies can be anticipated before they occur rather than flagged afterwards."
+  ],
+  "papers": [
+   "cikm23",
+   "iclr_workshop"
+  ]
+ },
+ {
+  "id": "spatial",
+  "group": "ext",
+  "figure": "spatial",
+  "title": "Spatial statistics",
+  "summary": "Modelling dependence across space, on surfaces and on networks.",
+  "paragraphs": [
+   "Spatial statistics models how nearby observations resemble each other through a covariance function of distance. For data on networks, such as rivers, roads or subway lines, the relevant distance may be travel along the network rather than a straight line, and a covariance function that is valid in the plane need not be valid on a graph.",
+   "Building covariance functions that remain valid in such settings, estimating their parameters reliably and predicting at unobserved locations (kriging) are long-standing questions, with applications to environmental, transport and urban data."
+  ],
+  "papers": []
+ }
+]

@@ -1,0 +1,73 @@
+[
+ {
+  "title": "Bayesian Statistics",
+  "korean": "베이즈 통계학",
+  "level": "Undergraduate",
+  "terms": [
+   "Spring 2026"
+  ],
+  "tags": [
+   "Python"
+  ],
+  "description": "Bayes' theorem, prior and posterior distributions, MCMC and Bayesian model selection, with data analysis exercises in Python.",
+  "syllabus": "data/syllabus/bs.md",
+  "links": {}
+ },
+ {
+  "title": "Big Data Statistical Analysis",
+  "korean": "빅데이터통계분석",
+  "level": "Undergraduate",
+  "terms": [
+   "Spring 2026"
+  ],
+  "tags": [
+   "Python",
+   "Spark"
+  ],
+  "description": "Data collection and processing workflows: shell scripting, web crawling, SQL, Apache Spark and large-scale machine learning.",
+  "syllabus": "data/syllabus/bdsa.md",
+  "links": {}
+ },
+ {
+  "title": "Categorical Data Analysis",
+  "korean": "범주형 자료분석",
+  "level": "Undergraduate",
+  "terms": [
+   "Fall 2025"
+  ],
+  "tags": [
+   "R"
+  ],
+  "description": "Contingency tables, generalized linear models, logistic and multicategory logit models, count data, GEE and GLMMs.",
+  "syllabus": "data/syllabus/cda.md",
+  "links": {}
+ },
+ {
+  "title": "Advanced Bayesian Statistics",
+  "korean": "고급 베이즈 통계학",
+  "level": "Graduate",
+  "terms": [
+   "Fall 2026"
+  ],
+  "tags": [
+   "Python"
+  ],
+  "description": "MCMC, gradient-based MCMC, variational inference and sequential Monte Carlo, with Gaussian processes, Bayesian neural networks and state-space models.",
+  "syllabus": "data/syllabus/adv-bayes.md",
+  "links": {}
+ },
+ {
+  "title": "Applied Data Analysis with R",
+  "korean": "R을 이용한 응용데이터 분석",
+  "level": "Undergraduate",
+  "terms": [
+   "Fall 2026"
+  ],
+  "tags": [
+   "R"
+  ],
+  "description": "Dependent data in R: GLMs, linear and generalized linear mixed models, panel data, time series and spatial data.",
+  "syllabus": "data/syllabus/applied-r.md",
+  "links": {}
+ }
+]

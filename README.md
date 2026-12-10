@@ -1,51 +1,93 @@
-# [Hugo Academic CV Theme](https://github.com/HugoBlox/theme-academic-cv)
+# swpark0413.github.io
 
-[![Screenshot](.github/preview.webp)](https://hugoblox.com/templates/)
+Sewon Park 개인 홈페이지. 빌드 과정 없는 정적 사이트로, `main`에 push하면 1분 안에 https://swpark0413.github.io 에 반영됩니다.
 
-The Hugo **Academic CV Template** empowers you to easily create your job-winning online resumé, showcase your academic publications, and create online courses or knowledge bases to grow your audience.
+## 내용 수정하기
 
-[![Get Started](https://img.shields.io/badge/-Get%20started-ff4655?style=for-the-badge)](https://hugoblox.com/templates/)
-[![Discord](https://img.shields.io/discord/722225264733716590?style=for-the-badge)](https://discord.com/channels/722225264733716590/742892432458252370/742895548159492138)  
-[![Twitter Follow](https://img.shields.io/twitter/follow/GetResearchDev?label=Follow%20on%20Twitter)](https://twitter.com/GetResearchDev)
+디자인(`index.html`)은 건드리지 않고 `data/` 폴더의 파일만 고치면 됩니다. GitHub 웹에서 파일을 열고 연필 아이콘(Edit)을 눌러 수정한 뒤 Commit하면 됩니다.
 
-️**Trusted by 250,000+ researchers, educators, and students.** Highly customizable via the integrated **no-code, Hugo Blox Builder**, making every site truly personalized ⭐⭐⭐⭐⭐
+| 파일 | 내용 |
+|---|---|
+| `data/news.json` | 첫 페이지 News (최신 4개 표시) |
+| `data/research.json` | Research 탭 분야별 소개 (제목, 요약, 대표 수식 `equation`, 본문 문단, 관련 논문 id) |
+| `data/publications.json` | 논문 목록 |
+| `data/teaching.json` | 강의 목록 |
+| `data/syllabus/*.md` | 강의계획서 (Markdown) |
+| `data/students.json` | 현재 구성원 / 졸업생 |
+| `data/profile.json` | 이메일, CV 링크, Scholar·ORCID·GitHub 링크 |
+| `data/bib/*.bib` | 논문별 BibTeX |
 
-Easily write technical content with plain text Markdown, LaTeX math, diagrams, RMarkdown, or Jupyter, and import publications from BibTeX.
+첫 페이지의 석사·인턴 모집 문구는 `index.html`의 `class="recruit"` 부분에 있습니다.
 
-[Check out the latest demo](https://academic-demo.netlify.app/) of what you'll get in less than 10 minutes, or [get inspired by our academics and research groups](https://hugoblox.com/creators/).
+JSON에서 항목 사이에는 쉼표가 필요하고, 마지막 항목 뒤에는 쉼표가 없어야 합니다.
 
-The integrated [**Hugo Blox Builder**](https://hugoblox.com) and CMS makes it easy to create a beautiful website for free. Edit your site in the CMS (or your favorite editor), generate it with [Hugo](https://github.com/gohugoio/hugo), and deploy with GitHub or Netlify. Customize anything on your site with widgets, light/dark themes, and language packs.
+### 공지 추가 (`data/news.json`)
 
-- 👉 [**Get Started**](https://hugoblox.com/templates/)
-- 📚 [View the **documentation**](https://docs.hugoblox.com/)
-- 💬 [Chat with the **Hugo Blox Builder community**](https://discord.gg/z8wNYzb) or [**Hugo community**](https://discourse.gohugo.io)
-- 🐦 Twitter: [@GetResearchDev](https://twitter.com/GetResearchDev) [@GeorgeCushen](https://twitter.com/GeorgeCushen) [#MadeWithHugoBlox](https://twitter.com/search?q=%23MadeWithHugoBlox&src=typed_query)
-- ⬇️ **Automatically import your publications from BibTeX** with the [Hugo Academic CLI](https://github.com/GetRD/academic-file-converter)
-- 💡 [Suggest an improvement](https://github.com/HugoBlox/hugo-blox-builder/issues)
-- ⬆️ **Updating?** View the [Update Guide](https://docs.hugoblox.com/reference/update/) and [Release Notes](https://github.com/HugoBlox/hugo-blox-builder/releases)
+```json
+{"date": "2027-03", "title": "Welcome new interns", "body": "짧은 설명", "link": "https://..."}
+```
 
-## We ask you, humbly, to support this open source movement
+`date`는 `2027-03` 또는 `2027-03-15`. `"pinned": true`를 넣으면 맨 위에 고정됩니다. `link`는 생략 가능.
 
-Today we ask you to defend the open source independence of the Hugo Blox Builder and themes 🐧
+### 논문 추가 (`data/publications.json`)
 
-We're an open source movement that depends on your support to stay online and thriving, but 99.9% of our creators don't give; they simply look the other way.
+```json
+{
+ "id": "jasa2027",
+ "title": "Paper title",
+ "authors": "Sewon Park, Coauthor Name",
+ "venue": "Journal of the American Statistical Association",
+ "year": 2027,
+ "type": "journal",
+ "area": "bayes",
+ "featured": true,
+ "links": {"PDF": "https://...", "Code": "https://github.com/..."},
+ "abstract": "...",
+ "bib": "data/bib/jasa2027.bib"
+}
+```
 
-### [❤️ Click here to become a Sponsor, unlocking awesome perks such as _exclusive academic templates and blocks_](https://hugoblox.com/sponsor/)
+- `type`: `journal`, `conference`, `preprint` 중 하나 (섹션이 나뉨)
+- `area`: `bayes` 또는 `dl` (필터 버튼)
+- `featured: true`인 논문 중 최신 3편이 첫 페이지 Selected publications에 나옵니다.
+- 저자 이름 `Sewon Park`, `Sewon Park*`, `Sewon Park†`은 자동으로 굵게 표시됩니다.
+- `bib`를 쓰려면 `data/bib/`에 같은 이름의 `.bib` 파일을 올리세요.
 
-<!--
-<p align="center"><a href="https://hugoblox.com/templates/" target="_blank" rel="noopener"><img src="https://hugoblox.com/uploads/readmes/academic_logo_200px.png" alt="Hugo Academic Theme for Hugo Blox Builder"></a></p>
--->
+### 강의 추가 (`data/teaching.json`)
 
-## Demo image credits
+```json
+{"title": "Course", "korean": "강의명", "level": "Undergraduate", "terms": ["Spring 2027"], "tags": ["R"], "description": "한두 문장", "syllabus": "data/syllabus/course.md", "links": {"Slides": "https://..."}}
+```
 
-- [Unsplash](https://unsplash.com)
+`syllabus`에 Markdown 파일을 지정하면 "View syllabus" 버튼이 생깁니다. 없으면 `""`.
 
-## Latest news
+### 학생 추가 (`data/students.json`)
 
-<!--START_SECTION:news-->
-* [6 Compelling Reasons I Switched from WordPress to Hugo](https:&#x2F;&#x2F;hugoblox.com&#x2F;vs&#x2F;wordpress&#x2F;)
-* [The 7 best landing page builders in 2024](https:&#x2F;&#x2F;hugoblox.com&#x2F;blog&#x2F;7-best-landing-page-builders&#x2F;)
-* [Start a Blog and Make Money in 2024: Here&#39;s What You Need to Know](https:&#x2F;&#x2F;hugoblox.com&#x2F;blog&#x2F;start-a-blog-and-make-money&#x2F;)
-* [Hugo vs Quarto: Which One is Better for 2024?](https:&#x2F;&#x2F;hugoblox.com&#x2F;vs&#x2F;quarto&#x2F;)
-* [Easily make an academic CV website to get more cites and grow your audience 🚀](https:&#x2F;&#x2F;hugoblox.com&#x2F;blog&#x2F;easily-make-academic-website&#x2F;)
-<!--END_SECTION:news-->
+```json
+{
+  "current": [
+    {"name": "Jiwoo Kim", "korean": "김지우", "program": "M.S.", "since": "2026", "topic": "Bayesian envelope models", "photo": "assets/students/jiwoo.jpg"}
+  ],
+  "alumni": [
+    {"name": "Name", "program": "M.S.", "years": "2025–2027", "thesis": "Thesis title", "now": "Company or school"}
+  ]
+}
+```
+
+`photo`는 선택. 없으면 이니셜 원이 표시됩니다.
+
+### Research 수식 (`data/research.json`)
+
+본문 안에서는 `$...$`로 LaTeX 수식을 쓰고, `equation` 필드에는 `$` 없이 디스플레이 수식을 씁니다. JSON 안에서는 백슬래시를 두 번 써야 합니다 (예: `"$\\mathcal{S}_{Y\\mid X}$"`). KaTeX로 렌더링됩니다.
+
+## CV 자동 반영 (Overleaf)
+
+1. Overleaf CV 프로젝트를 GitHub 저장소(예: `swpark0413/cv`)와 연결 (Overleaf Menu → GitHub).
+2. `cv-template/.github/workflows/build-cv.yml`을 그 CV 저장소의 같은 경로에 넣고, `MAIN_TEX`를 실제 메인 파일 이름으로 바꿉니다. `res.cls`도 저장소에 있어야 합니다.
+3. `data/profile.json`의 `cv_url`을 `https://github.com/swpark0413/cv/releases/download/latest/cv.pdf`로 바꿉니다.
+
+이후 Overleaf에서 "Push to GitHub"를 누르면 1~2분 뒤 홈페이지의 CV 버튼이 최신 PDF를 가리킵니다. (`cv-template/` 폴더는 이 홈페이지 저장소에는 필요 없으니 옮긴 뒤 지워도 됩니다.)
+
+## 처음 한 번만: GitHub Pages 설정
+
+저장소 Settings → Pages → Source를 **GitHub Actions**로 둡니다 (기존 Hugo 배포와 같은 설정). 배포는 `.github/workflows/pages.yml`이 합니다.

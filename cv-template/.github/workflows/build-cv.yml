@@ -1,0 +1,29 @@
+# Put this file in the GitHub repository that your Overleaf CV project syncs to.
+# Every push (Overleaf: Menu > GitHub > Push to GitHub) compiles the CV and
+# publishes it at a fixed address:
+#   https://github.com/swpark0413/cv/releases/download/latest/cv.pdf
+name: Build CV
+on:
+  push:
+    branches: ["main", "master"]
+  workflow_dispatch:
+permissions:
+  contents: write
+env:
+  MAIN_TEX: cv.tex   # change to your main .tex file name
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: xu-cheng/latex-action@v3
+        with:
+          root_file: ${{ env.MAIN_TEX }}
+      - name: Rename PDF
+        run: cp "${MAIN_TEX%.tex}.pdf" cv.pdf
+      - name: Publish to the "latest" release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view latest >/dev/null 2>&1 || gh release create latest --title "Latest CV" --notes "Built automatically from Overleaf."
+          gh release upload latest cv.pdf --clobber
